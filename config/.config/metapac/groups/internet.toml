@@ -9,6 +9,7 @@ arch = {
     "filezilla",
     "firefox",
     "gajim",
+    "ladybird-git",
     "magic-wormhole",
     "nheko",
     "nyxt",
