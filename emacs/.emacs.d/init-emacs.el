@@ -15993,6 +15993,97 @@ be touched by character deletion.")
           (star-wars-scroll-scroll-current-buffer))))))
 ;; Star Wars Scroll:1 ends here
 
+;; [[file:init-emacs.org::#functions-maze][maze:1]]
+;;------------------------------------------------------------------------------
+;;; Functions: maze
+;;
+;; Algorithm: https://en.wikipedia.org/wiki/Maze_generation_algorithm
+;;------------------------------------------------------------------------------
+
+(init-message 2 "Functions: maze")
+
+(defun maze ()
+  "Generate a random maze using the backtrack algorithm."
+  (interactive)
+  (let* ((buffer "*Maze*")
+         (width (1+ (* (/ (1- (window-width)) 2) 2)))
+         (height (1+ (* (/ (1- (window-height)) 2) 2)))
+         (wall ?█)                       ; █ ▒
+         (space ? )
+         (bt '())
+         (x 0)
+         (y (+ (- (random height) 2) 2)))
+    (cl-labels ((cell (x y)
+                  (+ (* (1- y) (1+ width)) x))
+                (check (x y dx dy)
+                  (let ((cx (+ x (* dx 2)))
+                        (cy (+ y (* dy 2))))
+                    (and (> cx 0)
+                         (<= cx width)
+                         (> cy 0)
+                         (<= cy height)
+                         (eq (char-after (cell cx cy)) wall))))
+                ;; (random-directions (x y)
+                ;;   (cl-do ((din (cl-remove-if-not
+                ;;                 (lambda (p)
+                ;;                   (check x y (car p) (cadr p)))
+                ;;                 '((1 0) (-1 0) (0 1) (0 -1))) din)
+                ;;           (dout '()))
+                ;;       ((null? din) dout)
+                ;;     (let ((d (nth (random (length din)) din)))
+                ;;       (setq din (remove d din))
+                ;;       (push d dout))))
+                (random-direction (x y)
+                  (let ((dirs (cl-remove-if-not
+                               (lambda (p)
+                                 (check x y (car p) (cadr p)))
+                               '((1 0) (-1 0) (0 1) (0 -1)))))
+                    (when dirs
+                      (nth (random (length dirs)) dirs))))
+                (move (dx dy)
+                  (push (list x y) bt)
+                  (dotimes (i 2)
+                    (setq x (+ x dx)
+                          y (+ y dy))
+                    (goto-char (cell x y))
+                    (delete-char 1)
+                    (insert space)))
+                (backtrack ()
+                  (let ((p (pop bt)))
+                    (setq x (car p)
+                          y (cadr p)))))
+      ;; setup buffer
+      (get-buffer-create buffer)
+      (set-buffer buffer)
+      (setq buffer-read-only nil)
+      (erase-buffer)
+      ;; draw maze of solid walls
+      (dotimes (y height)
+        (unless (zerop y)
+          (newline))
+        (dotimes (x width)
+          (insert wall)))
+      ;; start on left
+      (move 1 0)
+      ;; main loop:
+      ;; 1. pick random legal direction
+      ;; 2. if legal move found, move then goto to 1
+      ;; 3. if no legal moves found, backtrack and loop to 1
+      ;; 4. if bt stack empty, done
+      (while bt
+        (let ((dir (random-direction x y)))
+          (if dir
+              (move (car dir) (cadr dir))
+            (backtrack))))
+      ;; set buffer to read-only
+      (setq buffer-read-only t)
+      ;; switch to buffer
+      (switch-to-buffer buffer)
+      (goto-char (point-min))))
+  ;; no return value
+  (values))
+;; maze:1 ends here
+
 ;; [[file:init-emacs.org::#functions-games][Games:1]]
 ;;------------------------------------------------------------------------------
 ;;; Functions: Games
@@ -16034,11 +16125,8 @@ be touched by character deletion.")
   "Make one Towers of Hanoi move.
 
 N is the number of disks to move.
-
 FROM is the source peg.
-
 TO is the target peg.
-
 USING is the remaining peg."
   (when (> n 0)
     ;; In order to move N disks FROM one peg TO another, we first move N-1

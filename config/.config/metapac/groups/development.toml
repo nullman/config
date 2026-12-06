@@ -70,6 +70,7 @@ arch = {
     "sbcl",
     "shellcheck",
     "swift-bin",
+    "tass64",
     "terminology",
     "texlive-bin",
     "texlive-fontsextra",
