@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-05 19:54 (user)>
+  #+TIMESTAMP: <2026-12-12 14:13 (user)>
 
 * Overview
   :PROPERTIES:
@@ -26175,6 +26175,26 @@ o        ;;     (add-to-list 'company-backends #'company-files t))
       ;; (use-package eterm-256color
       ;;   :straight t
       ;;   :hook (term-mode . eterm-256color-mode))
+    #+END_SRC
+
+*** etherpad
+    :PROPERTIES:
+    :CUSTOM_ID: packages-etherpad
+    :END:
+
+    #+BEGIN_SRC emacs-lisp
+      ;;------------------------------------------------------------------------------
+      ;;; Packages: etherpad
+      ;;------------------------------------------------------------------------------
+
+      (init-message 2 "Packages: etherpad")
+
+      (use-package etherpad
+        :straight t
+        :custom
+        (etherpad-default-server "https://pad-dev.etherpad.org/")
+        (etherpad-author-name "nullman")
+        (etherpad-author-colors t))
     #+END_SRC
 
 *** exec-path-from-shell

@@ -17279,6 +17279,21 @@ USING is the remaining peg."
   :straight (:type built-in))
 ;; ert:1 ends here
 
+;; [[file:init-emacs.org::#packages-etherpad][etherpad:1]]
+;;------------------------------------------------------------------------------
+;;; Packages: etherpad
+;;------------------------------------------------------------------------------
+
+(init-message 2 "Packages: etherpad")
+
+(use-package etherpad
+  :straight t
+  :custom
+  (etherpad-default-server "https://pad-dev.etherpad.org/")
+  (etherpad-author-name "nullman")
+  (etherpad-author-colors t))
+;; etherpad:1 ends here
+
 ;; [[file:init-emacs.org::#modules-exec-path-from-shell][exec-path-from-shell:1]]
 ;;------------------------------------------------------------------------------
 ;;; Packages: exec-path-from-shell
