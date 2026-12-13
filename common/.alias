@@ -2054,7 +2054,7 @@ alias rsync-media-get-synology-limited="
 alias rsync-media-get-synology-curated-delete=" \
     if [ \"$(uname -n)\" == \"mouse\" ] || [ \"$(uname -n)\" == \"bane\" ]; then
         for dir in 'Audio' 'Graphic' 'Nasa Pictures' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Text' ; do
-            rsync -rptx --size-only --progress \"/mnt/synology/media/\${dir}\" \"${home}/data/media/\${dir}\"
+            rsync -rptx --size-only --progress \"/mnt/synology/media/\${dir}/\" \"${home}/data/media/\${dir}/\"
         done
     fi"
 #        rsync-media-put-synology  rsync /home/data/media /mnt/synology/media
