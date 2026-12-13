@@ -2025,6 +2025,10 @@ alias rmi="rm -i"
 alias rsync-rlptx="rsync -rlptx --progress"
 #        rsync-archive           rsync -aAXv --progress
 alias rsync-archive="rsync -aAXv --progress"
+#        rsync-common-put-media-delete rsync ${HOME}/doc/icons and ${HOME}/doc/images to /home/data/media/Graphic
+alias rsync-common-put-media-delete=" \
+    rsync -aAXv --progress --delete \"\${HOME}/doc/icons/\" ${home}/data/media/Graphic/Icons/Common/ && \
+    rsync -aAXv --progress --delete \"\${HOME}/doc/images/\" ${home}/data/media/Graphic/Images/Common/"
 #        rsync-media-get-synology  rsync /mnt/synology/media /home/data/media
 alias rsync-media-get-synology="
     for dir in 'Audio' 'Graphic' 'Nasa Pictures' 'Other' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Software' 'Text' 'Video' 'iTunes' ; do
@@ -2041,42 +2045,42 @@ alias rsync-media-get-synology-limited="
 #!fix-executable-flags \"${home}/data/media/\""
 alias rsync-media-get-synology-curated-delete=" \
     if [ \"$(uname -n)\" == \"mouse\" ] || [ \"$(uname -n)\" == \"bane\" ]; then
-        for dir in 'Audio' 'Graphic' 'Nasa Pictures' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Text' ; do
-            rsync -rptx --size-only --progress --exclude=\".git*\" \"/mnt/synology/media/\${dir}/\" \"${home}/data/media/\${dir}/\"
+        for dir in 'Audio' 'Nasa Pictures' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Text' ; do
+            rsync -rptx --size-only --progress --exclude=\".git*\" \"/mnt/synology/media/\${dir}/\" ${home}/data/media/
         done
     fi"
 #        rsync-media-put-synology  rsync /home/data/media /mnt/synology/media
 alias rsync-media-put-synology="
     find ${home}/data/media/ -mindepth 1 -maxdepth 1 -type d -not -regex '^\.+$' | sort | while read -r dir; do
         rsync -rptx --size-only --progress --exclude=\".git*\" \
-            \"\${dir}\" /mnt/synology/media
+            \"\${dir}\" /mnt/synology/media/
     done
     rsync -rptx --size-only --progress ${home}/data/backup /mnt/synology/media/Backup"
 #        rsync-media-put-synology-delete  rsync /home/data/media /mnt/synology/media
 alias rsync-media-put-synology-delete="
     find ${home}/data/media/ -mindepth 1 -maxdepth 1 -type d -not -regex '^\.+$' | sort | while read -r dir; do
         rsync -rptx --size-only --progress --exclude=\".git*\" --delete \
-            \"\${dir}\" /mnt/synology/media
+            \"\${dir}\" /mnt/synology/media/
     done
     rsync -rptx --size-only --progress ${home}/data/backup /mnt/synology/media/Backup"
 #        rsync-media-put-synology-delete-dry-run  rsync /home/data/media /mnt/synology/media
 alias rsync-media-put-synology-delete-dry-run="
     find ${home}/data/media/ -mindepth 1 -maxdepth 1 -type d -not -regex '^\.+$' | sort | while read -r dir; do
         rsync -rptx --progress --exclude=\".git*\" --delete --dry-run \
-            \"\${dir}\" /mnt/synology/media
+            \"\${dir}\" /mnt/synology/media/
     done"
 #        rsync-media-put-choi-delete  rsync /home/data/media choi:/home/data/media
 alias rsync-media-put-choi-delete="
     find ${home}/data/media/ -mindepth 1 -maxdepth 1 -type d -not -regex '^\.+$' | sort | while read -r dir; do
-        rsync -rptx --size-only --progress --exclude=\".git*\" --delete \
-            \"\${dir}\" choi:/home/data/media
+        rsync -rptx --size-only --progress --exclude=\".git*\" --exclude=\"/Software/\" --delete \
+            \"\${dir}\" choi:/home/data/media/
     done"
-#        rsync-music-put-synology  rsync /home/data/media/Audio/Music /mnt/synology/music
-alias rsync-music-put-synology="rsync -rptx --size-only --progress ${home}/data/media/Audio/Music/ /mnt/synology/music/"
-#        rsync-common-put-media-delete rsync ${HOME}/doc/icons and ${HOME}/doc/images to /home/data/media/Graphic
-alias rsync-common-put-media-delete=" \
-    rsync -aAXv --progress --delete \"\${HOME}/doc/icons/\" ${home}/data/media/Graphic/Icons/Common/ && \
-    rsync -aAXv --progress --delete \"\${HOME}/doc/images/\" ${home}/data/media/Graphic/Images/Common/"
+#        rsync-media-put-mouse-delete  rsync /home/data/media mouse:/home/data/media
+alias rsync-media-put-mouse-delete="
+    for dir in 'Audio' 'Nasa Pictures' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Text' ; do
+        rsync -rptx --size-only --progress --exclude=\".git*\" --delete \
+            \"/home/data/media/\${dir}\" mouse:/home/data/media/
+    done"
 #        rsync-media-put-switch-curated-delete  rsync /home/data/media switch:/home/data/media (specific sub-directories)
 alias rsync-media-put-switch-curated-delete=" \
     rsync -aAXv --progress --delete -f'- /Humor/' -f'- /Other/' /home/data/media/Audio/ switch-direct:/home/data/media/Audio/ && \
@@ -2085,20 +2089,6 @@ alias rsync-media-put-switch-curated-delete=" \
     rsync -aAXv --progress --delete /home/data/media/Repos/ switch-direct:/home/data/media/Repos/ && \
     rsync -aAXv --progress --delete /home/data/media/Text/ switch-direct:/home/data/media/Text/ && \
     rsync -aAXv --progress --delete /home/data/media/Video/ switch-direct:/home/data/media/Video/"
-#        rsync-software-put-iodd  rsync Software /media/iodd
-alias rsync-software-put-iodd="
-    usb=iodd
-    dir1=/media/\${usb}
-    dir2=/run/media/\${USER}/\${usb}
-    dir=''
-    [ -d \${dir1} ] && dir=\${dir1}
-    [ -d \${dir2} ] && dir=\${dir2}
-    if [ -d \${dir} ]; then
-        rsync -rLtxW --size-only --progress --delete ${home}/data/media/Software/ \${dir}/Software/
-        sync
-    else
-        echo \"Error: \${usb} USB not found\"
-    fi"
 #        rsync-music-put-music-sd  rsync /home/data/media/Audio/Music /media/MUSIC
 alias rsync-music-put-music-sd=" \
     usb=MUSIC
@@ -2112,6 +2102,22 @@ alias rsync-music-put-music-sd=" \
         rsync -rLtxW --size-only --progress --delete ${home}/data/media/Audio/Playlists/rated_good.m3u \${dir}/
         rsync -rLtxW --size-only --progress --delete ${home}/data/media/Audio/Music/* \${dir}/
         rsync -rLtxW --size-only --progress --delete ${home}/data/media/Audio/MODs \${dir}/
+        sync
+    else
+        echo \"Error: \${usb} USB not found\"
+    fi"
+#        rsync-music-put-synology  rsync /home/data/media/Audio/Music /mnt/synology/music
+alias rsync-music-put-synology="rsync -rptx --size-only --progress ${home}/data/media/Audio/Music/ /mnt/synology/music/"
+#        rsync-software-put-iodd  rsync Software /media/iodd
+alias rsync-software-put-iodd="
+    usb=iodd
+    dir1=/media/\${usb}
+    dir2=/run/media/\${USER}/\${usb}
+    dir=''
+    [ -d \${dir1} ] && dir=\${dir1}
+    [ -d \${dir2} ] && dir=\${dir2}
+    if [ -d \${dir} ]; then
+        rsync -rLtxW --size-only --progress --delete ${home}/data/media/Software/ \${dir}/Software/
         sync
     else
         echo \"Error: \${usb} USB not found\"

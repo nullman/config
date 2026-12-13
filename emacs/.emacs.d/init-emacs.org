@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-12 14:13 (user)>
+  #+TIMESTAMP: <2026-12-13 00:53 (user)>
 
 * Overview
   :PROPERTIES:
@@ -26182,6 +26182,9 @@ o        ;;     (add-to-list 'company-backends #'company-files t))
     :CUSTOM_ID: packages-etherpad
     :END:
 
+    Etherpad is a highly customizable Open Source online editor providing
+    collaborative editing in really real-time.
+
     #+BEGIN_SRC emacs-lisp
       ;;------------------------------------------------------------------------------
       ;;; Packages: etherpad
@@ -29560,6 +29563,25 @@ o        ;;     (add-to-list 'company-backends #'company-files t))
       ;;   :bind (("C-c M-d" . remind-bindings-toggle-buffer)
       ;;          ("C-c C-M-d" . remind-bindings-specific-mode))
       ;;   :config (remind-bindings-specific-mode))
+    #+END_SRC
+
+*** remoto
+    :PROPERTIES:
+    :CUSTOM_ID: packages-remoto
+    :END:
+
+    Browse any GitHub or Codeberg repository in Emacs just like anything local
+    using TRAMP.
+
+    #+BEGIN_SRC emacs-lisp
+      ;;------------------------------------------------------------------------------
+      ;;; Packages: remoto
+      ;;------------------------------------------------------------------------------
+
+      (init-message 2 "Packages: remoto")
+
+      (use-package remoto
+        :straight t)
     #+END_SRC
 
 *** replacer

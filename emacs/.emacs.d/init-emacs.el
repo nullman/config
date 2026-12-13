@@ -19407,6 +19407,17 @@ RATING may be a number from 0 to 5, where 1 is least favorite and
   :commands (regex-tool))
 ;; regex-tool:1 ends here
 
+;; [[file:init-emacs.org::#packages-remoto][remoto:1]]
+;;------------------------------------------------------------------------------
+;;; Packages: remoto
+;;------------------------------------------------------------------------------
+
+(init-message 2 "Packages: remoto")
+
+(use-package remoto
+  :straight t)
+;; remoto:1 ends here
+
 ;; [[file:init-emacs.org::#modules-replacer][replacer:1]]
 ;;------------------------------------------------------------------------------
 ;;; Packages: replacer
