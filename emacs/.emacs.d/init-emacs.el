@@ -12012,16 +12012,14 @@ be automatically capitalized."
           (words-triple-regexp (regexp-opt (mapcar #'capitalize words-triple) 'words))
           (abbreviation-word-regexp (rx (or (seq word-start
                                                  (or
-                                                  ;; (one-or-more
-                                                  ;;     (seq (any upper digit)
-                                                  ;;          (optional ".")
-                                                  ;;          (optional (seq (any digit upper)
-                                                  ;;                         (optional ".")))))
                                                   (seq (any upper digit) ".")
                                                   (seq (any upper digit)
                                                        (optional ".")
                                                        (one-or-more (seq (any upper digit)
-                                                                         (optional ".")))))
+                                                                         (optional "."))))
+                                                  (seq (any upper digit)
+                                                       (one-or-more (seq (any upper digit)))
+                                                       (one-or-more (seq (any upper lower digit)))))
                                                  word-end)
                                             (regexp (regexp-opt words-abbreviations)))))
           (mixed-word-regexp (rx word-start

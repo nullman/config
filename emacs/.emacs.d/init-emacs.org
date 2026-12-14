@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-13 00:53 (user)>
+  #+TIMESTAMP: <2026-12-14 13:52 (user)>
 
 * Overview
   :PROPERTIES:
@@ -17709,16 +17709,14 @@
                   (words-triple-regexp (regexp-opt (mapcar #'capitalize words-triple) 'words))
                   (abbreviation-word-regexp (rx (or (seq word-start
                                                          (or
-                                                          ;; (one-or-more
-                                                          ;;     (seq (any upper digit)
-                                                          ;;          (optional ".")
-                                                          ;;          (optional (seq (any digit upper)
-                                                          ;;                         (optional ".")))))
                                                           (seq (any upper digit) ".")
                                                           (seq (any upper digit)
                                                                (optional ".")
                                                                (one-or-more (seq (any upper digit)
-                                                                                 (optional ".")))))
+                                                                                 (optional "."))))
+                                                          (seq (any upper digit)
+                                                               (one-or-more (seq (any upper digit)))
+                                                               (one-or-more (seq (any upper lower digit)))))
                                                          word-end)
                                                     (regexp (regexp-opt words-abbreviations)))))
                   (mixed-word-regexp (rx word-start

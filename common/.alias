@@ -2069,6 +2069,12 @@ alias rsync-media-put-synology-delete-dry-run="
         rsync -rptx --progress --exclude=\".git*\" --delete --dry-run \
             \"\${dir}\" /mnt/synology/media/
     done"
+#        rsync-media-put-bane-delete  rsync /home/data/media bane:/home/data/media
+alias rsync-media-put-bane-delete="
+    for dir in 'Audio' 'Nasa Pictures' 'Pictures' 'Pictures Personal' 'Pictures Slide Show' 'Repos' 'Text' ; do
+        rsync -rptx --size-only --progress --exclude=\".git*\" --delete \
+            \"/home/data/media/\${dir}\" bane:/home/data/media/
+    done"
 #        rsync-media-put-choi-delete  rsync /home/data/media choi:/home/data/media
 alias rsync-media-put-choi-delete="
     find ${home}/data/media/ -mindepth 1 -maxdepth 1 -type d -not -regex '^\.+$' | sort | while read -r dir; do
