@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-16 00:00 (user)>
+  #+TIMESTAMP: <2026-12-16 15:21 (user)>
 
 * Overview
   :PROPERTIES:
@@ -3820,6 +3820,8 @@
                     :prefix "i"
                     :prefix-map space-insert-map
                     :menu-name "Insert Commands"
+                    ("b" . insert-bullet-solid)
+                    ("B" . insert-bullet-hollow)
                     ("d" . insert-date)
                     ("t" . insert-datetime)
                     ("u" . insert-uuid))
@@ -18101,6 +18103,42 @@
       (init-message 2 "Functions: Text Inserting Functions")
     #+END_SRC
 
+***** insert-bullet-solid
+      :PROPERTIES:
+      :CUSTOM_ID: functions-text-inserting-functions-insert-bullet-solid
+      :END:
+
+      #+BEGIN_SRC emacs-lisp
+        ;;------------------------------------------------------------------------------
+        ;;;; Functions: Text Inserting Functions: insert-bullet-solid
+        ;;------------------------------------------------------------------------------
+
+        (init-message 3 "Functions: Text Inserting Functions: insert-bullet-solid")
+
+        (defun insert-bullet-solid ()
+          "Insert a solid bullet character at point."
+          (interactive "*")
+          (insert "•"))
+      #+END_SRC
+
+***** insert-bullet-hollow
+      :PROPERTIES:
+      :CUSTOM_ID: functions-text-inserting-functions-insert-bullet-hollow
+      :END:
+
+      #+BEGIN_SRC emacs-lisp
+        ;;------------------------------------------------------------------------------
+        ;;;; Functions: Text Inserting Functions: insert-bullet-hollow
+        ;;------------------------------------------------------------------------------
+
+        (init-message 3 "Functions: Text Inserting Functions: insert-bullet-hollow")
+
+        (defun insert-bullet-hollow ()
+          "Insert a hollow bullet character at point."
+          (interactive "*")
+          (insert "◦"))
+      #+END_SRC
+
 ***** insert-timestamp
       :PROPERTIES:
       :CUSTOM_ID: functions-text-inserting-functions-insert-timestamp
@@ -18113,14 +18151,10 @@
 
         (init-message 3 "Functions: Text Inserting Functions: insert-timestamp")
 
-        (defun insert-timestamp (&optional pos)
-          "Insert a timestamp at point or POS."
+        (defun insert-timestamp ()
+          "Insert a timestamp at point."
           (interactive "*")
-          (if pos
-              (save-mark-and-excursion
-                (goto-char pos)
-                (insert (format-time-string "%Y-%m-%d %H:%M:%S")))
-            (insert (format-time-string "%Y-%m-%d %H:%M:%S"))))
+          (insert (format-time-string "%Y-%m-%d %H:%M:%S")))
       #+END_SRC
 
 ***** insert-path
@@ -18136,7 +18170,7 @@
         (init-message 3 "Functions: Text Inserting Functions: insert-path")
 
         (defun insert-path (path)
-          "Insert path."
+          "Insert path at point."
           (interactive "*FPath: ")
           (insert (expand-file-name path)))
       #+END_SRC

@@ -2233,6 +2233,8 @@ KEYMAP defaults to `override-global-map'."
               :prefix "i"
               :prefix-map space-insert-map
               :menu-name "Insert Commands"
+              ("b" . insert-bullet-solid)
+              ("B" . insert-bullet-hollow)
               ("d" . insert-date)
               ("t" . insert-datetime)
               ("u" . insert-uuid))
@@ -12358,6 +12360,32 @@ Example output:
 (init-message 2 "Functions: Text Inserting Functions")
 ;; Text Inserting Functions:1 ends here
 
+;; [[file:init-emacs.org::#functions-text-inserting-functions-insert-bullet-solid][insert-bullet-solid:1]]
+;;------------------------------------------------------------------------------
+;;;; Functions: Text Inserting Functions: insert-bullet-solid
+;;------------------------------------------------------------------------------
+
+(init-message 3 "Functions: Text Inserting Functions: insert-bullet-solid")
+
+(defun insert-bullet-solid ()
+  "Insert a solid bullet character at point."
+  (interactive "*")
+  (insert "•"))
+;; insert-bullet-solid:1 ends here
+
+;; [[file:init-emacs.org::#functions-text-inserting-functions-insert-bullet-hollow][insert-bullet-hollow:1]]
+;;------------------------------------------------------------------------------
+;;;; Functions: Text Inserting Functions: insert-bullet-hollow
+;;------------------------------------------------------------------------------
+
+(init-message 3 "Functions: Text Inserting Functions: insert-bullet-hollow")
+
+(defun insert-bullet-hollow ()
+  "Insert a hollow bullet character at point."
+  (interactive "*")
+  (insert "◦"))
+;; insert-bullet-hollow:1 ends here
+
 ;; [[file:init-emacs.org::#functions-text-inserting-functions-insert-timestamp][insert-timestamp:1]]
 ;;------------------------------------------------------------------------------
 ;;;; Functions: Text Inserting Functions: insert-timestamp
@@ -12365,14 +12393,10 @@ Example output:
 
 (init-message 3 "Functions: Text Inserting Functions: insert-timestamp")
 
-(defun insert-timestamp (&optional pos)
-  "Insert a timestamp at point or POS."
+(defun insert-timestamp ()
+  "Insert a timestamp at point."
   (interactive "*")
-  (if pos
-      (save-mark-and-excursion
-        (goto-char pos)
-        (insert (format-time-string "%Y-%m-%d %H:%M:%S")))
-    (insert (format-time-string "%Y-%m-%d %H:%M:%S"))))
+  (insert (format-time-string "%Y-%m-%d %H:%M:%S")))
 ;; insert-timestamp:1 ends here
 
 ;; [[file:init-emacs.org::#functions-text-inserting-functions-insert-path][insert-path:1]]
@@ -12383,7 +12407,7 @@ Example output:
 (init-message 3 "Functions: Text Inserting Functions: insert-path")
 
 (defun insert-path (path)
-  "Insert path."
+  "Insert path at point."
   (interactive "*FPath: ")
   (insert (expand-file-name path)))
 ;; insert-path:1 ends here
