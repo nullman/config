@@ -115,48 +115,7 @@
       "row": 7
     }
   ],
-  "workspaceNameIcons": {
-    "term": {
-      "type": "icon",
-      "value": "terminal"
-    },
-    "edit": {
-      "type": "icon",
-      "value": "code"
-    },
-    "file": {
-      "type": "icon",
-      "value": "folder"
-    },
-    "browse": {
-      "type": "icon",
-      "value": "webhook"
-    },
-    "email": {
-      "type": "icon",
-      "value": "mail"
-    },
-    "chat": {
-      "type": "icon",
-      "value": "chat"
-    },
-    "dev": {
-      "type": "icon",
-      "value": "bug_report"
-    },
-    "ai": {
-      "type": "icon",
-      "value": "bolt"
-    },
-    "video": {
-      "type": "icon",
-      "value": "photo"
-    },
-    "vm": {
-      "type": "icon",
-      "value": "desktop_windows"
-    }
-  },
+  "workspaceNameIcons": {},
   "appIdSubstitutions": [],
   "networkPreference": "wifi",
   "cursorSettings": {
@@ -207,14 +166,24 @@
           "id": "workspaceSwitcher",
           "enabled": true,
           "workspaceDragReorder": false,
-          "maxWorkspaceIcons": 10
+          "maxWorkspaceIcons": 10,
+          "showWorkspaceIndex": true,
+          "workspaceIndicatorStyle": "dots",
+          "workspaceIndicatorCompact": false,
+          "workspaceIndicatorRoundness": -1,
+          "showWorkspacePadding": false,
+          "showOccupiedWorkspacesOnly": true
         },
         "focusedWindow"
       ],
       "centerWidgets": [
         "music",
-        "clock",
-        "weather"
+        "weather",
+        {
+          "id": "clock",
+          "enabled": true,
+          "clockDateOrder": "dateFirst"
+        }
       ],
       "rightWidgets": [
         "systemTray",
@@ -374,5 +343,7 @@
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
-  "keyboardOptions": "shift:both_capslock,caps:ctrl_modifier"
+  "keyboardOptions": "shift:both_capslock,caps:ctrl_modifier",
+  "clockFormat": "24h",
+  "clockDateFormat": "ddd MMM d"
 }
