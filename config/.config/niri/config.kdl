@@ -394,10 +394,10 @@ binds {
     Alt+grave   { focus-workspace-previous; }
     Super+grave { focus-workspace-previous; }
 
-    // Super+Up        { focus-window-up; }
-    // Super+I         { focus-window-up; }
-    // Super+Down      { focus-window-down; }
-    // Super+K         { focus-window-down; }
+    Super+Up        { focus-window-up; }
+    Super+I         { focus-window-up; }
+    Super+Down      { focus-window-down; }
+    Super+K         { focus-window-down; }
     Super+Left      { focus-column-left; }
     Super+J         { focus-column-left; }
     Super+Right     { focus-column-right; }
@@ -407,35 +407,35 @@ binds {
     Super+Alt+Right { focus-column-last; }
     Super+Alt+L     { focus-column-last; }
 
-    // Super+Alt+Up   { focus-workspace-up; }
-    // Super+Alt+I    { focus-workspace-up; }
-    // Super+Alt+Down { focus-workspace-down; }
-    // Super+Alt+K    { focus-workspace-down; }
-    Super+Up   { focus-workspace-up; }
-    Super+I    { focus-workspace-up; }
-    Super+Down { focus-workspace-down; }
-    Super+K    { focus-workspace-down; }
+    Super+Alt+Up   { focus-workspace-up; }
+    Super+Alt+I    { focus-workspace-up; }
+    Super+Alt+Down { focus-workspace-down; }
+    Super+Alt+K    { focus-workspace-down; }
+    // Super+Up   { focus-workspace-up; }
+    // Super+I    { focus-workspace-up; }
+    // Super+Down { focus-workspace-down; }
+    // Super+K    { focus-workspace-down; }
 
-    // Super+Shift+Up        { move-window-up; }
-    // Super+Shift+I         { move-window-up; }
-    // Super+Shift+Down      { move-window-down; }
-    // Super+Shift+K         { move-window-down; }
+    Super+Shift+Up        { move-window-up; }
+    Super+Shift+I         { move-window-up; }
+    Super+Shift+Down      { move-window-down; }
+    Super+Shift+K         { move-window-down; }
     Super+Shift+Left      { move-column-left; }
     Super+Shift+J         { move-column-left; }
     Super+Shift+Right     { move-column-right; }
     Super+Shift+L         { move-column-right; }
-    // Super+Alt+Shift+Up    { move-column-to-workspace-up; }
-    // Super+Alt+Shift+I     { move-column-to-workspace-up; }
-    // Super+Alt+Shift+Down  { move-column-to-workspace-down; }
-    // Super+Alt+Shift+K     { move-column-to-workspace-down; }
-    Super+Shift+Up    { move-column-to-workspace-up; }
-    Super+Shift+I     { move-column-to-workspace-up; }
-    Super+Shift+Down  { move-column-to-workspace-down; }
-    Super+Shift+K     { move-column-to-workspace-down; }
-    Super+Alt+Shift+Left  { move-column-to-first; }
-    Super+Alt+Shift+J     { move-column-to-first; }
-    Super+Alt+Shift+Right { move-column-to-last; }
-    Super+Alt+Shift+L     { move-column-to-last; }
+    Super+Alt+Shift+Up    { move-column-to-workspace-up; }
+    Super+Alt+Shift+I     { move-column-to-workspace-up; }
+    Super+Alt+Shift+Down  { move-column-to-workspace-down; }
+    Super+Alt+Shift+K     { move-column-to-workspace-down; }
+    // Super+Shift+Up        { move-column-to-workspace-up; }
+    // Super+Shift+I         { move-column-to-workspace-up; }
+    // Super+Shift+Down      { move-column-to-workspace-down; }
+    // Super+Shift+K         { move-column-to-workspace-down; }
+    // Super+Alt+Shift+Left  { move-column-to-first; }
+    // Super+Alt+Shift+J     { move-column-to-first; }
+    // Super+Alt+Shift+Right { move-column-to-last; }
+    // Super+Alt+Shift+L     { move-column-to-last; }
 
     Super+Ctrl+Left  { focus-monitor-left; }
     Super+Ctrl+J     { focus-monitor-left; }
@@ -485,6 +485,8 @@ binds {
     Super+8 { focus-workspace 8; }
     Super+9 { focus-workspace 9; }
     Super+0 { focus-workspace 10; }
+    Super+Minus { focus-workspace 11; }
+    Super+Equal { focus-workspace 12; }
 
     Super+Shift+1 { move-column-to-workspace 1; }
     Super+Shift+2 { move-column-to-workspace 2; }
@@ -496,6 +498,8 @@ binds {
     Super+Shift+8 { move-column-to-workspace 8; }
     Super+Shift+9 { move-column-to-workspace 9; }
     Super+Shift+0 { move-column-to-workspace 10; }
+    Super+Shift+Minus { move-column-to-workspace 11; }
+    Super+Shift+Equal { move-column-to-workspace 12; }
 
     // if the window is alone, they will consume it into the nearby column to the side
     // if the window is already in a column, they will expel it out

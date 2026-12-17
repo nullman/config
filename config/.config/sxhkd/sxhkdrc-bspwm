@@ -126,7 +126,7 @@ super + {_,shift + }Tab
     bspc desktop --focus {next,prev}.local
 
 # focus next/previous desktop in current monitor
-super + {Up,Down,i,k}
+super + alt + {Up,Down,i,k}
     bspc desktop --focus {prev,next,prev,next}.local
 
 # focus last desktop
@@ -143,7 +143,7 @@ super + shift + {1-9,0,minus,equal}
     #notify-send --expire-time=3000 "Node -> Desktop $(bspc query --tree --desktop | jq --raw-output '.name')"
 
 # send focused node to next/previous desktop in current monitor and follow
-super + shift + {Up,Down,i,k}
+super + alt + shift + {Up,Down,i,k}
     bspc node --to-desktop {prev,next,prev,next}.local --follow
 
 # focus next/previous monitor

@@ -37,8 +37,8 @@ Focus and Swap
 | Super |     |      | Shift | period   | Swap Node: Forward       |
 | Super |     |      |       | comma    | Circulate Node: Backward |
 | Super |     |      | Shift | comma    | Swap Node: Backward      |
-| Super |     |      |       | Up, i    | Focus Desktop: Previous  |
-| Super |     |      |       | Down, k  | Focus Desktop: Next      |
+| Super | Alt |      |       | Up, i    | Focus Desktop: Previous  |
+| Super | Alt |      |       | Down, k  | Focus Desktop: Next      |
 | Super |     |      | Shift | Up, i    | Swap Node: Previous      |
 | Super |     |      | Shift | Down, k  | Swap Node: Next          |
 | Super |     | Ctrl |       | Left, j  | Focus Monitor: Previous  |
@@ -52,7 +52,6 @@ Focus and Swap
 | Super |     |      |       | 1-9, 0   | Focus Desktop: #         |
 | Super |     |      | Shift | 1-9, 0   | Move Node to Desktop: #  |
 |-------+-----+------+-------+----------+--------------------------|
-#+TBLFM:
 
 Move and Resize
 
