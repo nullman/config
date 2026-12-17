@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-16 15:21 (user)>
+  #+TIMESTAMP: <2026-12-16 23:30 (user)>
 
 * Overview
   :PROPERTIES:
@@ -27765,6 +27765,8 @@ o        ;;     (add-to-list 'company-backends #'company-files t))
                     ("C-c C-e" . mingus-edit-id3v2)
                     ("C-c C-l" . mingus-get-lyrics)
                     ("C-c C-u" . mingus-mpc-update)
+                    ("M-[" . mingus-move-up)
+                    ("M-]" . mingus-move-down)
                     ("<f1>" . mingus-set-song-rating-1)
                     ("<f2>" . mingus-set-song-rating-2)
                     ("<f3>" . mingus-set-song-rating-3)

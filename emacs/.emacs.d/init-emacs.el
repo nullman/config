@@ -18205,6 +18205,8 @@ And the line would be overlaid like:
               ("C-c C-e" . mingus-edit-id3v2)
               ("C-c C-l" . mingus-get-lyrics)
               ("C-c C-u" . mingus-mpc-update)
+              ("M-[" . mingus-move-up)
+              ("M-]" . mingus-move-down)
               ("<f1>" . mingus-set-song-rating-1)
               ("<f2>" . mingus-set-song-rating-2)
               ("<f3>" . mingus-set-song-rating-3)
