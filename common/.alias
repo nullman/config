@@ -497,7 +497,7 @@ alias create-media-links="
     popd
     mkdir -p \"\${dir}/Pictures Slide Show\"
     pushd \"\${dir}/Pictures Slide Show\"
-    ln -s \"../Graphic/Backgrounds/Windows\"
+    ln -s \"../Graphic/Wallpapers/Windows\"
     mkdir -p \"XScreenSaver\"
     pushd \"XScreenSaver\"
     ln -s \"../Cheapass Games\"

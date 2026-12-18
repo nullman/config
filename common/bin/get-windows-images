@@ -8,7 +8,7 @@
 #===============================================================================
 
 urlbase="https://windows10spotlight.com"
-dir="/home/data/media/Graphic/Backgrounds/Windows"
+dir="/home/data/media/Graphic/Wallpapers/Windows"
 ua="Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"
 
 num=$(($(find "${dir}/" -type f | wc -l) / 5 + 1))

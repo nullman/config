@@ -19,7 +19,7 @@
 domain="https://raw.githubusercontent.com"
 baseurl="${domain}/w3dg/wallpapers"
 imageurl="${baseurl}/refs/heads/main"
-dir="/home/data/media/Graphic/Backgrounds/DistroTube"
+dir="/home/data/media/Graphic/Wallpapers/DistroTube"
 echo "Note: When fetching all new images, the last one tried will error as it won't exist."
 
 if [ $# -ne 0 ]; then

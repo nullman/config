@@ -11,7 +11,7 @@
 
 giturl="https://github.com/mylinuxforwork/wallpaper.git"
 gitdir="${HOME}/src/mylinuxforwork"
-outdir="/home/data/media/Graphic/Backgrounds/MyLinuxForWork"
+outdir="/home/data/media/Graphic/Wallpapers/MyLinuxForWork"
 
 (
     mkdir -p "${HOME}/src"

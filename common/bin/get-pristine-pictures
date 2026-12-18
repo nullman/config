@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+#===============================================================================
+# get-pristine-pictures
+#
+# Download Pristine images.
+#
+# Source: https://bjarneo.github.io/pristine/
+# Source: https://github.com/bjarneo/pristine/
+#
+# Author: Kyle W T Sherman <kylewsherman@gmail.com>
+#===============================================================================
+
+set -euo pipefail
+
+REPO="bjarneo/pristine"
+BRANCH="main"
+API="https://api.github.com/repos/$REPO"
+RAW="https://raw.githubusercontent.com/$REPO/$BRANCH"
+DEST_DESKTOP="/home/data/media/Graphic/Wallpapers/Pristine"
+DEST_MOBILE="/home/data/media/Graphic/Wallpapers (Mobile)/Pristine"
+
+mkdir -p "$DEST_DESKTOP" "$DEST_MOBILE"
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+curl -fsSL "$RAW/src/collection.json" -o "$TMP/collection.json"
+
+# Cache release metadata so each release is queried only once.
+declare -A RELEASE_CACHE
+
+download() {
+    local url="$1"
+    local destination="$2"
+
+    if [[ -s "$destination" ]]; then
+        echo "  Already exists: $(basename "$destination")"
+        return
+    fi
+
+    echo "  Downloading: $(basename "$destination")"
+
+    curl -fLsS \
+        --retry 3 \
+        --retry-delay 2 \
+        "$url" \
+        -o "$destination"
+}
+
+TOTAL=$(jq '[.[].works[]] | length' "$TMP/collection.json")
+COUNT=0
+
+while IFS= read -r WORK; do
+    ID=$(jq -r '.id' <<< "$WORK")
+    RELEASE=$(jq -r '.release // empty' <<< "$WORK")
+
+    echo
+    echo "Wallpaper: $ID"
+
+    for SIZE in 6k mobile; do
+        FILENAME="${ID}-${SIZE}.jpg"
+
+        if [[ -n "$RELEASE" ]]; then
+            # Retrieve release information once per release tag.
+            if [[ -z "${RELEASE_CACHE[$RELEASE]+x}" ]]; then
+                echo "  Fetching release: $RELEASE"
+
+                RELEASE_FILE="$TMP/${RELEASE}.json"
+
+                curl -fsSL \
+                    -H "Accept: application/vnd.github+json" \
+                    -H "X-GitHub-Api-Version: 2022-11-28" \
+                    "$API/releases/tags/$RELEASE" \
+                    -o "$RELEASE_FILE"
+
+                RELEASE_CACHE[$RELEASE]="$RELEASE_FILE"
+            fi
+
+            # Find the exact asset URL in the GitHub release.
+            URL=$(jq -r --arg name "$FILENAME" \
+                '.assets[] | select(.name == $name) | .browser_download_url' \
+                "${RELEASE_CACHE[$RELEASE]}" | head -n 1)
+
+            if [[ -z "$URL" ]]; then
+                echo "  WARNING: Release asset not found: $FILENAME"
+                continue
+            fi
+        else
+            # Original collections are stored in the repository.
+            URL="$RAW/public/wallpapers/$FILENAME"
+        fi
+
+        if ! download "$URL" "$([[ "$SIZE" == "6k" ]] && echo $DEST_DESKTOP || echo $DEST_MOBILE)/$FILENAME"; then
+            echo "  WARNING: Failed: $FILENAME"
+        fi
+    done
+
+    ((COUNT += 1))
+    echo "Progress: $COUNT / $TOTAL"
+done < <(jq -c '.[] as $scheme | $scheme.works[] |
+    {id: .id, release: ($scheme.release // null)}' "$TMP/collection.json")
+
+#===============================================================================
+# End of File
+#===============================================================================
