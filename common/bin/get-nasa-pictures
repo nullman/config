@@ -36,3 +36,94 @@ rm -f "${index}"
 #===============================================================================
 # End of File
 #===============================================================================
+
+#===============================================================================
+# get-nasa-pictures
+#
+# Download Nasa's "astronomy picture of the day" images.
+#
+# Requires: curl jq
+#
+# Author: Kyle W T Sherman <kylewsherman@gmail.com>
+#===============================================================================
+
+set -euo pipefail
+
+API="https://science.nasa.gov/wp-json/wp/v2/apod-basic"
+OUTDIR="/home/data/media/Graphic/Wallpapers/Nasa"
+PER_PAGE=25
+
+mkdir -p "$OUTDIR"
+
+page=1
+count=0
+
+while true; do
+    echo "Fetching page $page..."
+
+    json=$(curl -fsSL "$API?page=$page&per_page=$PER_PAGE")
+
+    # Stop when there are no more entries.
+    entries=$(jq 'length' <<< "$json")
+
+    if (( entries == 0 )); then
+        echo "Reached the end of the archive."
+        break
+    fi
+
+    # Process images in chronological order (newest first).
+    while IFS=$'\t' read -r date url; do
+        [[ -z "$date" || -z "$url" ]] && continue
+
+        # Check whether this date has already been downloaded.
+        if compgen -G "$OUTDIR/$date.*" >/dev/null; then
+            echo "Already downloaded: $date"
+            echo "Stopping."
+            echo "Downloaded $count new images."
+            exit 0
+        fi
+
+        # Determine the image extension.
+        filename=$(basename "${url%%\?*}")
+        original="${filename%.*}"
+        ext="${filename##*.}"
+
+        if [[ "$filename" == "$ext" ]]; then
+            ext="jpg"
+            original="$filename"
+        fi
+
+        if [[ "$original" == "news-thumbnail" ]]; then
+            continue
+        fi
+
+        outname="$date - $original.$ext"
+        outfile="$OUTDIR/$outname"
+        tmpfile="$outfile.part"
+
+        echo "Downloading: $outname"
+
+        if curl -fLsS --retry 3 "$url" -o "$tmpfile"; then
+            mv "$tmpfile" "$outfile"
+            ((count += 1))
+        else
+            echo "Warning: Failed to download $outname"
+            rm -f "$tmpfile"
+        fi
+    done < <(
+        jq -r '
+            .[]
+            | select(.media_type == "image")
+            | [.date, (.hdurl // .imageUrl // "")]
+            | @tsv
+        ' <<< "$json"
+    )
+
+    ((page += 1))
+done
+
+echo "Finished. Downloaded $count new images."
+
+#===============================================================================
+# End of File
+#===============================================================================

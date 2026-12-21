@@ -12275,7 +12275,8 @@ paragraph or selected region."
       (save-restriction
         (save-match-data
           (narrow-to-region beg end)
-          (dolist (x '(("✴" . "•")
+          (dolist (x '(("⁠" . "")
+                       ("✴" . "•")
                        ("…" . "...")
                        ("–" . "--")
                        ("—" . "---")
