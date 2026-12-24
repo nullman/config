@@ -9,7 +9,7 @@
   #+PROPERTY: header-args :noweb no :tangle yes :padline yes :comments link :results silent :mkdirp yes
   #+OPTIONS: num:nil toc:nil d:(HIDE) tags:not-in-toc html-preamble:nil html-postamble:nil
   #+STARTUP: noindent odd overview
-  #+TIMESTAMP: <2026-12-20 01:37 (user)>
+  #+TIMESTAMP: <2026-12-21 01:31 (user)>
 
 * Overview
   :PROPERTIES:
@@ -33173,6 +33173,8 @@ o        ;;     (add-to-list 'company-backends #'company-files t))
       (use-package tex
         :straight (:type built-in)
         :mode ("\\.tex\\'" . latex-mode)
+        :hook ((latex-mode-hook . turn-off-auto-fill)
+               (tex-mode-hook . turn-off-auto-fill))
         :custom
         (TeX-auto-save t)
         (TeX-parse-self t)

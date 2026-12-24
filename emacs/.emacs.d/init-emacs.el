@@ -20920,6 +20920,8 @@ otherwise run `find-file-as-root'."
 (use-package tex
   :straight (:type built-in)
   :mode ("\\.tex\\'" . latex-mode)
+  :hook ((latex-mode-hook . turn-off-auto-fill)
+         (tex-mode-hook . turn-off-auto-fill))
   :custom
   (TeX-auto-save t)
   (TeX-parse-self t)

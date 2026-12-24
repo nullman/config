@@ -2,44 +2,6 @@
 #===============================================================================
 # get-nasa-pictures
 #
-# Download Nasa "picture of the day" images.
-#
-# Author: Kyle W T Sherman <kylewsherman@gmail.com>
-#===============================================================================
-
-urlbase="https://apod.nasa.gov/apod"
-archive="${urlbase}/archivepix.html"
-root="/home/data/media/Nasa Pictures/apod"
-index="$(mktemp)"
-
-wget "${archive}" -q -O - | grep 'href="ap' | sed 's/^.*\"ap/ap/; s/\".*$//' > "${index}"
-
-done=0
-for page in $(cat "${index}"); do
-    images=($(wget "${urlbase}/${page}" -q -O - | grep 'href="image/' | sed 's/^.*href="//; s/".*$//'))
-    for image in ${images}; do
-        file="${root}/${image}"
-        dir=$(dirname "${file}")
-        mkdir -p "${dir}"
-        if [ -f "${file}" ]; then
-            echo "All images downloaded"
-            exit 1
-        fi
-        echo "Fetching: ${page}"
-        echo "          ${urlbase}/${image}"
-        echo "       => ${file}"
-        wget "${urlbase}/${image}" -q -O "${file}"
-    done
-done
-rm -f "${index}"
-
-#===============================================================================
-# End of File
-#===============================================================================
-
-#===============================================================================
-# get-nasa-pictures
-#
 # Download Nasa's "astronomy picture of the day" images.
 #
 # Requires: curl jq
@@ -49,11 +11,11 @@ rm -f "${index}"
 
 set -euo pipefail
 
-API="https://science.nasa.gov/wp-json/wp/v2/apod-basic"
-OUTDIR="/home/data/media/Graphic/Wallpapers/Nasa"
-PER_PAGE=25
+api="https://science.nasa.gov/wp-json/wp/v2/apod-basic"
+outdir="/home/data/media/Graphic/Wallpapers/Nasa"
+per_page=25
 
-mkdir -p "$OUTDIR"
+mkdir -p "$outdir"
 
 page=1
 count=0
@@ -61,9 +23,9 @@ count=0
 while true; do
     echo "Fetching page $page..."
 
-    json=$(curl -fsSL "$API?page=$page&per_page=$PER_PAGE")
+    json=$(curl -fsSL "$api?page=$page&per_page=$per_page")
 
-    # Stop when there are no more entries.
+    # stop when there are no more entries
     entries=$(jq 'length' <<< "$json")
 
     if (( entries == 0 )); then
@@ -71,19 +33,11 @@ while true; do
         break
     fi
 
-    # Process images in chronological order (newest first).
+    # process images in chronological order (newest first)
     while IFS=$'\t' read -r date url; do
         [[ -z "$date" || -z "$url" ]] && continue
 
-        # Check whether this date has already been downloaded.
-        if compgen -G "$OUTDIR/$date.*" >/dev/null; then
-            echo "Already downloaded: $date"
-            echo "Stopping."
-            echo "Downloaded $count new images."
-            exit 0
-        fi
-
-        # Determine the image extension.
+        # determine the image extension
         filename=$(basename "${url%%\?*}")
         original="${filename%.*}"
         ext="${filename##*.}"
@@ -98,8 +52,16 @@ while true; do
         fi
 
         outname="$date - $original.$ext"
-        outfile="$OUTDIR/$outname"
+        outfile="$outdir/$outname"
         tmpfile="$outfile.part"
+
+        # check whether this image has already been downloaded
+        if compgen -G "$outfile" >/dev/null; then
+            echo "Already downloaded: $outfile"
+            echo "Stopping."
+            echo "Downloaded $count new images."
+            exit 0
+        fi
 
         echo "Downloading: $outname"
 

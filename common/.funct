@@ -1785,6 +1785,23 @@ qd-sync() {
         home-restow
     fi
 }
+#        qd-sync-xscreensaver    copy personal xscreensaver pictures to dom0
+qd-sync-xscreensaver() {
+    if [ "$(uname -n)" != "dom0" ]; then
+        echo "Error: Can only be run on dom0"
+    else
+        echo -n "Re-copy XScreenSaver directory from personal? [yN] "; read -r a
+        case "${a}" in
+            y|Y)
+                local dir="/home/data/media/Pictures Slide Show"
+                rm -rf "${dir}"
+                mkdir -p "${dir}"
+                qvm-run --pass-io personal 'tar -C "'"${dir}"'" -c XScreenSaver -h' | \
+                    tar -C "${dir}" -x
+                ;;
+        esac
+    fi
+}
 #        qd-set-windows-vm-features-and-prefs  set features and prefs on given windows vm
 qd-set-windows-vm-features-and-prefs() {
     if [ $# -lt 1 ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then

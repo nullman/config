@@ -7,27 +7,29 @@
 # Source: https://bjarneo.github.io/pristine/
 # Source: https://github.com/bjarneo/pristine/
 #
+# Requires: curl jq
+#
 # Author: Kyle W T Sherman <kylewsherman@gmail.com>
 #===============================================================================
 
 set -euo pipefail
 
-REPO="bjarneo/pristine"
-BRANCH="main"
-API="https://api.github.com/repos/$REPO"
-RAW="https://raw.githubusercontent.com/$REPO/$BRANCH"
-DEST_DESKTOP="/home/data/media/Graphic/Wallpapers/Pristine"
-DEST_MOBILE="/home/data/media/Graphic/Wallpapers (Mobile)/Pristine"
+repo="bjarneo/pristine"
+branch="main"
+api="https://api.github.com/repos/$repo"
+raw="https://raw.githubusercontent.com/$repo/$branch"
+dest_desktop="/home/data/media/Graphic/Wallpapers/Pristine"
+dest_mobile="/home/data/media/Graphic/Wallpapers (Mobile)/Pristine"
 
-mkdir -p "$DEST_DESKTOP" "$DEST_MOBILE"
+mkdir -p "$dest_desktop" "$dest_mobile"
 
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
 
-curl -fsSL "$RAW/src/collection.json" -o "$TMP/collection.json"
+curl -fsSL "$raw/src/collection.json" -o "$tmp/collection.json"
 
-# Cache release metadata so each release is queried only once.
-declare -A RELEASE_CACHE
+# cache release metadata so each release is queried only once
+declare -A release_cache
 
 download() {
     local url="$1"
@@ -47,58 +49,58 @@ download() {
         -o "$destination"
 }
 
-TOTAL=$(jq '[.[].works[]] | length' "$TMP/collection.json")
-COUNT=0
+total=$(jq '[.[].works[]] | length' "$tmp/collection.json")
+count=0
 
-while IFS= read -r WORK; do
-    ID=$(jq -r '.id' <<< "$WORK")
-    RELEASE=$(jq -r '.release // empty' <<< "$WORK")
+while IFS= read -r work; do
+    id=$(jq -r '.id' <<< "$work")
+    release=$(jq -r '.release // empty' <<< "$work")
 
     echo
-    echo "Wallpaper: $ID"
+    echo "Wallpaper: $id"
 
-    for SIZE in 6k mobile; do
-        FILENAME="${ID}-${SIZE}.jpg"
+    for size in 6k mobile; do
+        filename="${id}-${size}.jpg"
 
-        if [[ -n "$RELEASE" ]]; then
-            # Retrieve release information once per release tag.
-            if [[ -z "${RELEASE_CACHE[$RELEASE]+x}" ]]; then
-                echo "  Fetching release: $RELEASE"
+        if [[ -n "$release" ]]; then
+            # retrieve release information once per release tag
+            if [[ -z "${release_cache[$release]+x}" ]]; then
+                echo "  Fetching release: $release"
 
-                RELEASE_FILE="$TMP/${RELEASE}.json"
+                release_file="$tmp/${release}.json"
 
                 curl -fsSL \
                     -H "Accept: application/vnd.github+json" \
                     -H "X-GitHub-Api-Version: 2022-11-28" \
-                    "$API/releases/tags/$RELEASE" \
-                    -o "$RELEASE_FILE"
+                    "$api/releases/tags/$release" \
+                    -o "$release_file"
 
-                RELEASE_CACHE[$RELEASE]="$RELEASE_FILE"
+                release_cache[$release]="$release_file"
             fi
 
-            # Find the exact asset URL in the GitHub release.
-            URL=$(jq -r --arg name "$FILENAME" \
+            # find the exact asset URL in the GitHub release
+            url=$(jq -r --arg name "$filename" \
                 '.assets[] | select(.name == $name) | .browser_download_url' \
-                "${RELEASE_CACHE[$RELEASE]}" | head -n 1)
+                "${release_cache[$release]}" | head -n 1)
 
-            if [[ -z "$URL" ]]; then
-                echo "  WARNING: Release asset not found: $FILENAME"
+            if [[ -z "$url" ]]; then
+                echo "  WARNING: Release asset not found: $filename"
                 continue
             fi
         else
-            # Original collections are stored in the repository.
-            URL="$RAW/public/wallpapers/$FILENAME"
+            # original collections are stored in the repository
+            url="$raw/public/wallpapers/$filename"
         fi
 
-        if ! download "$URL" "$([[ "$SIZE" == "6k" ]] && echo $DEST_DESKTOP || echo $DEST_MOBILE)/$FILENAME"; then
-            echo "  WARNING: Failed: $FILENAME"
+        if ! download "$url" "$([[ "$size" == "6k" ]] && echo $dest_desktop || echo $dest_mobile)/$filename"; then
+            echo "  WARNING: Failed: $filename"
         fi
     done
 
-    ((COUNT += 1))
-    echo "Progress: $COUNT / $TOTAL"
+    ((count += 1))
+    echo "Progress: $count / $total"
 done < <(jq -c '.[] as $scheme | $scheme.works[] |
-    {id: .id, release: ($scheme.release // null)}' "$TMP/collection.json")
+    {id: .id, release: ($scheme.release // null)}' "$tmp/collection.json")
 
 #===============================================================================
 # End of File
